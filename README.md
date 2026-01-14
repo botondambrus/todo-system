@@ -53,17 +53,17 @@ This project allows users to create, manage, and track tasks using a distributed
 
 ```
 todo-system/
-├── AnalyticsService/
-├── FaaSExportService/
-├── Gateway/
-├── NotificationService/
-├── TaskService/
-├── WorkerService/
-├── frontend/
-│   ├── host/
-│   └── todo-remote/
-├── nginx/
-└── docker-compose.yml
+├── AnalyticsService/       # Consumes Kafka events for stats
+├── FaaSExportService/      # Exports data to JSON/CSV
+├── Gateway/                # API Gateway
+├── NotificationService/    # Real-time updates via SignalR & Redis
+├── TaskService/            # Core logic, MySQL DB, RabbitMQ producer
+├── WorkerService/          # Background worker
+├── frontend/               # Frontend applications
+│   ├── host/               # Micro-frontend Host (Shell)
+│   └── todo-remote/        # Micro-frontend Remote (Todo App)
+├── nginx/                  # Nginx Load Balancer config
+└── docker-compose.yml      # Container configuration
 ```
 
 ## How to Run
